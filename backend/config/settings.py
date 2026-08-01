@@ -99,8 +99,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").strip().rstrip("/")
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+
 CORS_ALLOWED_ORIGINS = [
-    o.strip()
+    o.strip().rstrip("/")
     for o in os.getenv(
         "CORS_ALLOWED_ORIGINS",
         "http://localhost:3000,http://127.0.0.1:3000",
@@ -108,6 +111,16 @@ CORS_ALLOWED_ORIGINS = [
     if o.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
+
+CSRF_TRUSTED_ORIGINS = [
+    o
+    for o in CORS_ALLOWED_ORIGINS
+    if o.startswith("http://") or o.startswith("https://")
+]
+if FRONTEND_URL and FRONTEND_URL not in CSRF_TRUSTED_ORIGINS and (
+    FRONTEND_URL.startswith("http://") or FRONTEND_URL.startswith("https://")
+):
+    CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
@@ -134,8 +147,6 @@ SIMPLE_JWT = {
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
 CLOUDINARY_URL = os.getenv("CLOUDINARY_URL", "")
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
-GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 
 # Render / production hardening
 if not DEBUG:
