@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  /* Original Nirmalyam brand — approachable corporate */
+  --brand-primary: #0b3c6d;
+  --brand-primary-dark: #072a4d;
+  --brand-secondary: #16a34a;
+  --brand-accent: #f59e0b;
+  --background: #ffffff;
+  --surface: #f4f7fb;
+  --foreground: #0f172a;
+  --muted: #5b6b7c;
+  --border: #e2e8f0;
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(11, 60, 109, 0.08);
+  --shadow-soft: 0 8px 28px rgba(11, 60, 109, 0.07);
+  --radius-friendly: 1rem;
+}
+
+.dark {
+  --background: #071525;
+  --surface: #0c1f33;
+  --foreground: #e8eef5;
+  --muted: #94a3b8;
+  --border: #1e3348;
+  --glass: rgba(12, 31, 51, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-secondary: var(--brand-secondary);
+  --color-accent: var(--brand-accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.25;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-secondary) 30%, white);
+  color: var(--brand-primary-dark);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 60% at 18% 18%, rgba(22, 163, 74, 0.2), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 12%, rgba(245, 158, 11, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 72% 82%, rgba(11, 60, 109, 0.28), transparent 55%),
+    linear-gradient(145deg, #0b3c6d 0%, #0a4a7a 48%, #0d5c4a 100%);
+}
+
+.section-pad {
+  @apply px-4 py-14 sm:px-6 md:py-20 lg:px-8;
+}
+
+.container-narrow {
+  @apply mx-auto w-full max-w-7xl;
+}
+
+/* Friendlier focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 3px;
+}
+
+/* Comfortable form controls sitewide */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}

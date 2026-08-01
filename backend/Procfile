@@ -1,0 +1,6 @@
+# Render Web Service
+# Build: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+# Start: gunicorn config.wsgi:application
+# Health check path: /admin/login/
+
+web: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
