@@ -241,7 +241,8 @@ def send_whatsapp_to_admin(message: str) -> tuple[bool, str]:
             logger.exception("WhatsApp Cloud API failed: %s", exc)
             return False, str(exc)
 
-    return False, "API not configured — use WhatsApp share link"
+    return False, "WhatsApp Cloud/Twilio API not set — using share link instead"
+
 
 
 def send_whatsapp_to_number(to_number: str, message: str) -> tuple[bool, str]:

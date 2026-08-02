@@ -675,10 +675,22 @@ export default function ClaimsAdminPage() {
                 <p className="mt-2 text-xs text-muted">
                   Opens WhatsApp with Claim ID, customer, policy, incident, and document links
                   to +91 62381 55582. Tap Send in WhatsApp to deliver.
+                  {!selected.whatsapp_sent && (
+                    <span className="mt-1 block text-emerald-700">
+                      Tip: use “Send full details to my WhatsApp” — no Twilio setup needed.
+                    </span>
+                  )}
                 </p>
-                {selected.whatsapp_error && (
-                  <p className="mt-2 text-xs text-amber-700">
-                    Last WhatsApp note: {selected.whatsapp_error}
+                {selected.whatsapp_error &&
+                  !selected.whatsapp_error.toLowerCase().includes("share link") &&
+                  !selected.whatsapp_error.toLowerCase().includes("not configured") && (
+                    <p className="mt-2 text-xs text-amber-700">
+                      WhatsApp API note: {selected.whatsapp_error}
+                    </p>
+                  )}
+                {selected.whatsapp_sent && (
+                  <p className="mt-2 text-xs text-emerald-700">
+                    WhatsApp details ready (share link or API).
                   </p>
                 )}
               </section>
@@ -688,7 +700,7 @@ export default function ClaimsAdminPage() {
               Submitted {formatDate(selected.created_at)}
               {selected.whatsapp_sent && (
                 <span className="ml-2 inline-flex items-center gap-1 text-emerald-600">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Admin WhatsApp notified
+                  <CheckCircle2 className="h-3.5 w-3.5" /> WhatsApp ready
                 </span>
               )}
             </div>

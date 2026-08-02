@@ -275,9 +275,9 @@ class ClaimAssistanceViewSet(viewsets.ModelViewSet):
         wa_msg = format_whatsapp_message(claim, docs, summary, request=request)
         ok, err = send_whatsapp_to_admin(wa_msg)
         share_url = build_whatsapp_share_url(wa_msg)
-        # Share link always works; mark sent when API succeeds OR share URL is ready
+        # Share link always works without Twilio; only keep real API failures as errors
         claim.whatsapp_sent = bool(ok or share_url)
-        claim.whatsapp_error = "" if ok else (err or "")
+        claim.whatsapp_error = "" if (ok or share_url) else (err or "")
         claim.save(update_fields=["ai_summary", "whatsapp_sent", "whatsapp_error", "updated_at"])
 
         out = ClaimAssistanceSerializer(claim, context={"request": request}).data
@@ -326,15 +326,15 @@ class ClaimAssistanceViewSet(viewsets.ModelViewSet):
         else:
             ok, err = send_whatsapp_to_admin(message)
             share_url = build_whatsapp_share_url(message)
-            # Share link is a valid delivery path when Cloud API is not configured
+            # Share link is the normal delivery path when Cloud API is not configured
             claim.whatsapp_sent = True
-            claim.whatsapp_error = "" if ok else (err or "")
+            claim.whatsapp_error = "" if (ok or share_url) else (err or "")
             claim.save(update_fields=["whatsapp_sent", "whatsapp_error", "updated_at"])
         return Response(
             {
                 "ok": True,
                 "api_sent": ok,
-                "error": err,
+                "error": "" if (ok or share_url) else err,
                 "method": "api" if ok else "share_link",
                 "whatsapp_url": share_url,
                 "message": message,
