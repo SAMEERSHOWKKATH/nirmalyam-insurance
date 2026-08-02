@@ -70,8 +70,9 @@ export function HeroSection() {
       <div className="campaign-hero-overlay absolute inset-0" aria-hidden />
 
       <div className="relative z-10 flex min-h-[100svh] flex-col px-4 pb-10 pt-8 sm:px-6 sm:pt-10 lg:px-10">
-        <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-4 pr-12 lg:pr-0">
-          <div className="leading-tight">
+        {/* Clear space under fixed language/menu controls on mobile */}
+        <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-3 pt-12 sm:gap-6 sm:pt-2 lg:pt-0">
+          <div className="min-w-0 flex-1 leading-tight pr-2">
             <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
               {SITE.name}
             </p>
@@ -81,14 +82,14 @@ export function HeroSection() {
           </div>
           <a
             href={TEL_URL}
-            className="text-right transition hover:opacity-90"
+            className="shrink-0 text-right transition hover:opacity-90"
             aria-label={`Call ${SITE.phone}`}
           >
-            <span className="flex items-center justify-end gap-1.5 font-display text-lg font-bold text-[#7CFF6B] sm:text-xl md:text-2xl">
-              <Phone className="hidden h-5 w-5 sm:block" />
-              {SITE.phone}
+            <span className="flex items-center justify-end gap-1.5 whitespace-nowrap font-display text-base font-bold leading-none text-[#7CFF6B] sm:text-xl md:text-2xl">
+              <Phone className="hidden h-5 w-5 shrink-0 sm:block" />
+              <span className="whitespace-nowrap">{SITE.phone}</span>
             </span>
-            <span className="block text-[10px] uppercase tracking-wider text-white/70 sm:text-xs">
+            <span className="mt-1 block whitespace-nowrap text-[10px] uppercase tracking-wider text-white/70 sm:text-xs">
               {t.tollFree}
             </span>
           </a>

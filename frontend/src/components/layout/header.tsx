@@ -85,11 +85,11 @@ export function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href={TEL_URL}
-            className="hidden items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 md:flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-3 py-1.5 md:flex"
             aria-label={`Call ${SITE.phone}`}
           >
-            <Phone className="h-3.5 w-3.5 text-phone" />
-            <span className="text-sm font-bold text-phone">{SITE.phone}</span>
+            <Phone className="h-3.5 w-3.5 shrink-0 text-phone" />
+            <span className="whitespace-nowrap text-sm font-bold text-phone">{SITE.phone}</span>
           </a>
           <button
             aria-label="Search"
@@ -172,10 +172,10 @@ export function Header() {
               </Button>
               <a
                 href={TEL_URL}
-                className="flex items-center justify-center gap-2 rounded-full py-2 text-sm font-bold text-phone"
+                className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full py-2 text-sm font-bold text-phone"
               >
-                <Phone className="h-4 w-4" />
-                {SITE.phone}
+                <Phone className="h-4 w-4 shrink-0" />
+                <span className="whitespace-nowrap">{SITE.phone}</span>
               </a>
             </div>
           </nav>
