@@ -34,7 +34,7 @@ export function Header() {
   if (campaignTop) {
     return (
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="flex items-center justify-end gap-2 px-3 py-3 sm:px-5">
+        <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-5">
           <div className="pointer-events-auto">
             <LanguageToggle />
           </div>
