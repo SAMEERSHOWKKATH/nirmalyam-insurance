@@ -71,8 +71,8 @@ if not _db_url or _db_url.startswith("sqlite"):
         }
     }
 else:
-    # Neon / Render / any Postgres via DATABASE_URL
-    # Neon requires SSL. Prefer pooled URL for runtime; direct URL for migrate if needed.
+    # Postgres via DATABASE_URL (Render / Neon / Supabase)
+    # SSL required for Neon & Supabase. Pooled URLs need DISABLE_SERVER_SIDE_CURSORS.
     if "sslmode=" not in _db_url:
         _db_url = (
             f"{_db_url}&sslmode=require"
@@ -87,7 +87,7 @@ else:
             ssl_require=True,
         )
     }
-    # Neon + PgBouncer (pooled) compatibility
+    # PgBouncer / pooler compatibility (Neon pooler, Supabase pooler)
     DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 AUTH_PASSWORD_VALIDATORS = [
