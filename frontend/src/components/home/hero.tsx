@@ -1,128 +1,274 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useId, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  Building2,
+  BookOpen,
+  Briefcase,
   Car,
+  Check,
+  CreditCard,
   HeartPulse,
-  Hospital,
-  MessageCircle,
+  Landmark,
   Phone,
-  ShieldCheck,
-  Users,
+  Shield,
+  X,
 } from "lucide-react";
+import { ALSO_SEE, SERVICE_PORTALS, getServiceBySlug } from "@/data/product-portals";
+import { SITE } from "@/lib/constants";
+import { TEL_URL } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { AnimatedCounter } from "@/components/ui/motion";
-import { SITE, STATS } from "@/lib/constants";
-import { TEL_URL, WHATSAPP_URL } from "@/lib/utils";
+import { useLanguage } from "@/components/language";
 
-const floatingIcons = [
-  { Icon: ShieldCheck, x: "8%", y: "22%", delay: 0 },
-  { Icon: HeartPulse, x: "78%", y: "18%", delay: 0.3 },
-  { Icon: Car, x: "85%", y: "58%", delay: 0.6 },
-  { Icon: Hospital, x: "12%", y: "62%", delay: 0.9 },
-  { Icon: Users, x: "70%", y: "78%", delay: 1.1 },
-  { Icon: Building2, x: "22%", y: "80%", delay: 1.4 },
-];
+const iconMap = {
+  HeartPulse,
+  Car,
+  Shield,
+  BookOpen,
+  CreditCard,
+  Landmark,
+  Briefcase,
+} as const;
+
+const ALSO_KEYS = ["alsoClaims", "alsoCalculators", "alsoContact"] as const;
 
 export function HeroSection() {
+  const { t, serviceLabel, serviceTitle, serviceDesc } = useLanguage();
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const titleId = useId();
+  const activeService = activeSlug ? getServiceBySlug(activeSlug) : null;
+  const activePortal = SERVICE_PORTALS.find((p) => p.slug === activeSlug);
+  const ActiveIcon = activePortal
+    ? iconMap[activePortal.icon as keyof typeof iconMap]
+    : null;
+
+  useEffect(() => {
+    if (!activeSlug) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveSlug(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeSlug]);
+
   return (
-    <section className="relative min-h-[100svh] overflow-hidden hero-mesh text-white">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%23ffffff\\' fill-opacity=\\'0.04\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-60" />
+    <section className="campaign-hero relative min-h-[100svh] overflow-hidden text-white">
+      <Image
+        src="/images/hero-family.jpg"
+        alt=""
+        fill
+        priority
+        className="object-cover object-[center_30%]"
+        sizes="100vw"
+      />
+      <div className="campaign-hero-overlay absolute inset-0" aria-hidden />
 
-      {floatingIcons.map(({ Icon, x, y, delay }) => (
+      <div className="relative z-10 flex min-h-[100svh] flex-col px-4 pb-10 pt-8 sm:px-6 sm:pt-10 lg:px-10">
+        <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-4 pr-12 lg:pr-0">
+          <div className="leading-tight">
+            <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+              {SITE.name}
+            </p>
+            <p className="mt-0.5 text-xs text-white/80 sm:text-sm">
+              {t.taglineLocation}
+            </p>
+          </div>
+          <a
+            href={TEL_URL}
+            className="text-right transition hover:opacity-90"
+            aria-label={`Call ${SITE.phone}`}
+          >
+            <span className="flex items-center justify-end gap-1.5 font-display text-lg font-bold text-[#7CFF6B] sm:text-xl md:text-2xl">
+              <Phone className="hidden h-5 w-5 sm:block" />
+              {SITE.phone}
+            </span>
+            <span className="block text-[10px] uppercase tracking-wider text-white/70 sm:text-xs">
+              {t.tollFree}
+            </span>
+          </a>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-4xl flex-1 text-center sm:mt-10 md:mt-12">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-[3.25rem]"
+          >
+            {t.heroTitleBefore}{" "}
+            <span className="font-extrabold">{t.heroTitleAfter}</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="mx-auto mt-3 max-w-2xl text-sm text-white/90 sm:text-base md:text-lg"
+          >
+            {t.heroSubtitle}
+          </motion.p>
+
+          {/* Only real services */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.22 }}
+            className="mx-auto mt-8 grid max-w-3xl grid-cols-3 justify-items-center gap-x-4 gap-y-6 sm:mt-10 sm:grid-cols-4 sm:gap-x-6 md:grid-cols-4 lg:max-w-4xl lg:grid-cols-7 lg:gap-x-4"
+          >
+            {SERVICE_PORTALS.map((portal, i) => {
+              const Icon = iconMap[portal.icon as keyof typeof iconMap];
+              const selected = activeSlug === portal.slug;
+              return (
+                <motion.div
+                  key={portal.slug}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, delay: 0.28 + i * 0.04 }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlug(portal.slug)}
+                    className="group relative flex flex-col items-center outline-none"
+                    aria-expanded={selected}
+                    aria-controls={selected ? titleId : undefined}
+                  >
+                    {portal.badge && (
+                      <span className="absolute -right-1 -top-1 z-20 rounded-full bg-amber-400 px-1.5 py-0.5 text-[8px] font-bold uppercase text-slate-900 shadow sm:text-[9px]">
+                        {t.popular}
+                      </span>
+                    )}
+                    <span
+                      className="relative flex h-[4.75rem] w-[4.75rem] flex-col items-center justify-center rounded-full text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition duration-300 group-hover:scale-105 group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)] group-focus-visible:ring-2 group-focus-visible:ring-white/80 sm:h-[5.75rem] sm:w-[5.75rem] md:h-[6.25rem] md:w-[6.25rem]"
+                      style={{
+                        backgroundColor: portal.color,
+                        boxShadow: selected
+                          ? `0 0 0 3px #fff, 0 0 0 6px ${portal.color}`
+                          : undefined,
+                      }}
+                    >
+                      <Icon className="mb-0.5 h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7" strokeWidth={1.75} />
+                      <span className="px-1 text-center text-[9px] font-semibold leading-tight sm:text-[10px] md:text-[11px]">
+                        {serviceLabel(portal.slug, portal.label)}
+                      </span>
+                    </span>
+                  </button>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+
         <motion.div
-          key={x + y}
-          className="pointer-events-none absolute hidden rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-md md:block"
-          style={{ left: x, top: y }}
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, delay, ease: "easeInOut" }}
-        >
-          <Icon className="h-6 w-6 text-white/90" />
-        </motion.div>
-      ))}
-
-      <div className="relative container-narrow flex min-h-[100svh] flex-col justify-center px-4 pb-16 pt-28 sm:px-6 lg:px-8">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-display mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-accent sm:text-base"
-        >
-          Nirmalyam Insurance · Alathur, Palakkad
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display max-w-4xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl"
-        >
-          Protect Your Future with Confidence
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg"
-        >
-          Simple, trusted insurance and financial help for families, students, professionals,
-          and businesses across Kerala. Free consultation — talk to us anytime.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-        >
-          <Button href="/contact" variant="accent" size="lg" className="w-full sm:w-auto">
-            Get Free Consultation
-          </Button>
-          <Button href={WHATSAPP_URL} external variant="whatsapp" size="lg" className="w-full sm:w-auto">
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp Us
-          </Button>
-          <Button href={TEL_URL} external variant="outline" size="lg" className="w-full sm:w-auto">
-            <Phone className="h-4 w-4" />
-            Call {SITE.phone}
-          </Button>
-        </motion.div>
-
-        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.55 }}
-          className="mt-4 text-sm text-white/70"
+          transition={{ delay: 0.7 }}
+          className="mx-auto mt-8 flex w-full max-w-6xl flex-wrap items-center gap-2 sm:mt-10"
         >
-          Prefer to estimate first?{" "}
-          <a href="/calculators" className="font-semibold text-accent underline-offset-2 hover:underline">
-            Try our free calculators
-          </a>
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
-        >
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-white/20 bg-white/10 px-4 py-4 backdrop-blur-md"
+          <span className="text-sm font-medium text-white/85">{t.alsoSee}</span>
+          {ALSO_SEE.map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3 py-1.5 text-xs font-semibold text-white shadow transition hover:brightness-110 sm:text-sm"
+              style={{ backgroundColor: item.color }}
             >
-              <p className="font-display text-2xl font-bold text-accent sm:text-3xl">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              </p>
-              <p className="mt-1 text-xs text-white/80 sm:text-sm">{stat.label}</p>
-            </div>
+              {t[ALSO_KEYS[i]]}
+            </Link>
           ))}
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
+      {/* Service details panel on this page */}
+      <AnimatePresence>
+        {activeService && activePortal && ActiveIcon && (
+          <motion.div
+            className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <button
+              type="button"
+              className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+              aria-label={t.close}
+              onClick={() => setActiveSlug(null)}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="relative z-10 max-h-[85svh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white text-foreground shadow-2xl sm:rounded-3xl"
+            >
+              <div
+                className="flex items-start gap-4 px-5 pb-4 pt-5 sm:px-6"
+                style={{ borderBottom: `4px solid ${activePortal.color}` }}
+              >
+                <span
+                  className="portal-circle h-14 w-14 shrink-0"
+                  style={{ backgroundColor: activePortal.color }}
+                >
+                  <ActiveIcon className="h-6 w-6" />
+                </span>
+                <div className="min-w-0 flex-1 text-left">
+                  <h2 id={titleId} className="font-display text-xl font-bold text-primary sm:text-2xl">
+                    {serviceTitle(activeService.slug, activeService.title)}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted">
+                    {serviceDesc(activeService.slug, activeService.description)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlug(null)}
+                  className="rounded-full p-2 text-muted hover:bg-surface hover:text-foreground"
+                  aria-label={t.close}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="px-5 py-5 sm:px-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                  {t.whatsIncluded}
+                </p>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {activeService.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2 rounded-xl bg-surface px-3 py-2.5 text-sm text-foreground"
+                    >
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: activePortal.color }}
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                  <Button href="/contact" size="lg" className="flex-1">
+                    {t.enquireNow}
+                  </Button>
+                  <Button href={TEL_URL} external variant="secondary" size="lg" className="flex-1">
+                    <Phone className="h-4 w-4" />
+                    {t.callUs}
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

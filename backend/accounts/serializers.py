@@ -19,13 +19,14 @@ class UserSerializer(serializers.ModelSerializer):
             "last_name",
             "phone",
             "role",
+            "is_staff",
             "language",
             "email_notifications",
             "sms_notifications",
             "avatar_url",
             "google_sub",
         )
-        read_only_fields = ("id", "role", "google_sub", "avatar_url")
+        read_only_fields = ("id", "role", "is_staff", "google_sub", "avatar_url")
 
 
 class RegisterSerializer(serializers.ModelSerializer):

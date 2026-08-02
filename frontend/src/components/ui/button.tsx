@@ -10,10 +10,10 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants = {
   primary:
-    "bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/20",
+    "bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/25",
   secondary:
-    "bg-secondary text-white hover:bg-emerald-600 shadow-lg shadow-secondary/20",
-  accent: "bg-accent text-slate-900 hover:bg-amber-400 shadow-lg shadow-accent/25",
+    "bg-secondary text-white hover:brightness-110 shadow-lg shadow-secondary/25",
+  accent: "bg-accent text-slate-900 hover:brightness-110 shadow-lg shadow-accent/30",
   outline:
     "border border-white/45 bg-white/10 text-white backdrop-blur hover:bg-white/20",
   ghost: "text-primary hover:bg-primary/5 dark:text-white dark:hover:bg-white/10",
@@ -21,9 +21,9 @@ const variants = {
 };
 
 const sizes = {
-  sm: "px-3.5 py-2 text-sm",
+  sm: "px-4 py-2 text-sm",
   md: "px-5 py-2.5 text-sm",
-  lg: "px-6 py-3.5 text-base",
+  lg: "px-7 py-3.5 text-base",
 };
 
 export function Button({
@@ -37,7 +37,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 disabled:opacity-50",
     variants[variant],
     sizes[size],
     className

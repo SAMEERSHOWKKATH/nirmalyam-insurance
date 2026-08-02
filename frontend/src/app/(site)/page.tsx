@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/home/hero";
-import { FriendlyHelpBar } from "@/components/home/friendly-help-bar";
 import { WhyChooseSection } from "@/components/home/why-choose";
 import { ServicesSection } from "@/components/home/services";
 import { PartnersSection } from "@/components/home/partners";
@@ -14,7 +13,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <FriendlyHelpBar />
       <WhyChooseSection />
       <ServicesSection />
       <PartnersSection />

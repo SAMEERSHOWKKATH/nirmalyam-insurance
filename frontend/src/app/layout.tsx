@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Noto_Sans_Malayalam, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@/components/analytics";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-inter",
   subsets: ["latin"],
 });
@@ -14,6 +14,12 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const malayalam = Noto_Sans_Malayalam({
+  variable: "--font-malayalam",
+  subsets: ["malayalam"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -33,6 +39,7 @@ export const metadata: Metadata = {
     "passport services Palakkad",
     "PAN card assistance",
     "loan advisory Kerala",
+    "മലയാളം ഇൻഷുറൻസ്",
   ],
   openGraph: {
     title: SITE.name,
@@ -48,7 +55,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${poppins.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${poppins.variable} ${malayalam.variable}`}
+    >
       <body className="min-h-full flex flex-col antialiased">
         <Providers>
           {children}

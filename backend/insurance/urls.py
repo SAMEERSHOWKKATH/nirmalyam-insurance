@@ -2,6 +2,7 @@ from rest_framework.routers import DefaultRouter
 
 from .views import (
     AppointmentViewSet,
+    ClaimAssistanceViewSet,
     ClaimViewSet,
     DocumentViewSet,
     LeadViewSet,
@@ -13,6 +14,7 @@ from .views import (
 router = DefaultRouter()
 router.register("policies", PolicyViewSet, basename="policies")
 router.register("claims", ClaimViewSet, basename="claims")
+router.register("claim-assistance", ClaimAssistanceViewSet, basename="claim-assistance")
 router.register("leads", LeadViewSet, basename="leads")
 router.register("payments", PaymentViewSet, basename="payments")
 router.register("documents", DocumentViewSet, basename="documents")

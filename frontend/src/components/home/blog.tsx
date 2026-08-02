@@ -5,24 +5,22 @@ import { ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blog";
 import { FadeIn } from "@/components/ui/motion";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/language";
 
 export function BlogSection({ limit = 3 }: { limit?: number }) {
   const posts = BLOG_POSTS.slice(0, limit);
+  const { t } = useLanguage();
 
   return (
     <section className="section-pad bg-background">
       <div className="container-narrow">
         <FadeIn className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-secondary">
-              Latest Blog
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-primary dark:text-white md:text-4xl">
-              Insights & Guides
-            </h2>
+            <p className="section-eyebrow">{t.blogEyebrow}</p>
+            <h2 className="section-title">{t.blogTitle}</h2>
           </div>
           <Button href="/blog" variant="primary">
-            View All Posts
+            {t.viewAllPosts}
             <ArrowRight className="h-4 w-4" />
           </Button>
         </FadeIn>

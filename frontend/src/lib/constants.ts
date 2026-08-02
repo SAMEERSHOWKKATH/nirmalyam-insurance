@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Nirmalyam Insurance",
-  tagline: "Your Trusted Insurance & Financial Advisory Partner",
+  tagline: "Compare. Buy. Protect.",
   location: "Alathur, Palakkad, Kerala, India",
   addressLines: ["Nirmalyam Insurance", "Alathur, Palakkad", "Kerala, India"],
   phone: "+91 62381 55582",

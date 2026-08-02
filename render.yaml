@@ -1,4 +1,4 @@
-# Nirmalyam Insurance — Render blueprint (backend API)
+# Nirmalyam Insurance — Render blueprint
 
 services:
   - type: web
@@ -25,6 +25,35 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
+      - key: ADMIN_WHATSAPP_TO
+        value: "+916238155582"
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: WHATSAPP_CLOUD_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+
+  - type: web
+    name: nirmalyam-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL
+        value: "https://nirmalyam-api.onrender.com/api"
 
 databases:
   - name: nirmalyam-db

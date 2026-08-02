@@ -6,20 +6,18 @@ import { SITE } from "@/lib/constants";
 import { FadeIn } from "@/components/ui/motion";
 import { Button } from "@/components/ui/button";
 import { TEL_URL, WHATSAPP_URL } from "@/lib/utils";
+import { useLanguage } from "@/components/language";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <section id="contact" className="section-pad bg-surface">
       <div className="container-narrow">
         <FadeIn className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-secondary">
-            Contact
-          </p>
-          <h2 className="font-display mt-2 text-3xl font-bold text-primary dark:text-white md:text-4xl">
-            Visit Us or Get in Touch
-          </h2>
+          <p className="section-eyebrow">{t.contactEyebrow}</p>
+          <h2 className="section-title">{t.contactTitle}</h2>
         </FadeIn>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
@@ -28,7 +26,7 @@ export function ContactSection() {
               <div className="flex gap-3">
                 <MapPin className="mt-1 h-5 w-5 text-secondary" />
                 <div>
-                  <p className="font-semibold">Office Address</p>
+                  <p className="font-semibold">{t.officeAddress}</p>
                   {SITE.addressLines.map((line) => (
                     <p key={line} className="text-sm text-muted">
                       {line}
@@ -39,8 +37,8 @@ export function ContactSection() {
               <div className="flex gap-3">
                 <Phone className="mt-1 h-5 w-5 text-secondary" />
                 <div>
-                  <p className="font-semibold">Phone</p>
-                  <a href={TEL_URL} className="text-sm text-primary hover:underline dark:text-accent">
+                  <p className="font-semibold">{t.phone}</p>
+                  <a href={TEL_URL} className="text-sm font-bold text-primary hover:text-secondary">
                     {SITE.phone}
                   </a>
                 </div>
@@ -48,7 +46,7 @@ export function ContactSection() {
               <div className="flex gap-3">
                 <Mail className="mt-1 h-5 w-5 text-secondary" />
                 <div>
-                  <p className="font-semibold">Email</p>
+                  <p className="font-semibold">{t.email}</p>
                   <a href={`mailto:${SITE.email}`} className="text-sm text-muted hover:underline">
                     {SITE.email}
                   </a>
@@ -57,13 +55,13 @@ export function ContactSection() {
               <div className="flex gap-3">
                 <Clock className="mt-1 h-5 w-5 text-secondary" />
                 <div>
-                  <p className="font-semibold">Business Hours</p>
+                  <p className="font-semibold">{t.businessHours}</p>
                   <p className="text-sm text-muted">{SITE.hours}</p>
                 </div>
               </div>
               <Button href={WHATSAPP_URL} external variant="whatsapp" className="w-full">
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
+                {t.whatsappUs}
               </Button>
               <div className="overflow-hidden rounded-2xl border border-border">
                 <iframe
@@ -103,34 +101,32 @@ export function ContactSection() {
                 setSubmitted(true);
               }}
             >
-              <h3 className="font-display text-xl font-semibold">Send a Message</h3>
-              <p className="mt-1 text-sm text-muted">
-                Request a consultation, quote, or service assistance.
-              </p>
+              <h3 className="font-display text-xl font-semibold">{t.sendMessage}</h3>
+              <p className="mt-1 text-sm text-muted">{t.sendHint}</p>
 
               {submitted ? (
                 <div className="mt-8 rounded-2xl bg-secondary/10 p-6 text-center text-secondary">
-                  Thank you. Our team will contact you shortly.
+                  {t.thankYou}
                 </div>
               ) : (
                 <div className="mt-6 grid gap-4">
                   <input
                     required
                     name="name"
-                    placeholder="Full name"
+                    placeholder={t.fullName}
                     className="rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-secondary"
                   />
                   <input
                     required
                     type="tel"
                     name="phone"
-                    placeholder="Phone number"
+                    placeholder={t.phoneNumber}
                     className="rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-secondary"
                   />
                   <input
                     type="email"
                     name="email"
-                    placeholder="Email (optional)"
+                    placeholder={t.emailOptional}
                     className="rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-secondary"
                   />
                   <select
@@ -139,7 +135,7 @@ export function ContactSection() {
                     defaultValue=""
                   >
                     <option value="" disabled>
-                      Select service interest
+                      {t.selectService}
                     </option>
                     <option>Health Insurance</option>
                     <option>Vehicle Insurance</option>
@@ -154,12 +150,12 @@ export function ContactSection() {
                     required
                     name="message"
                     rows={4}
-                    placeholder="How can we help?"
+                    placeholder={t.howCanHelp}
                     className="rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-secondary"
                   />
                   <Button type="submit" size="lg" className="w-full">
                     <Send className="h-4 w-4" />
-                    Submit Enquiry
+                    {t.submitEnquiry}
                   </Button>
                 </div>
               )}

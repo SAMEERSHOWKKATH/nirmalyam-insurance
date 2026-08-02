@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path
@@ -8,7 +9,6 @@ from accounts.jwt import EmailOrUsernameTokenView
 
 
 def api_root(_request):
-    """Friendly landing page for the API server (not the marketing site)."""
     frontend = getattr(settings, "FRONTEND_URL", "http://localhost:3000")
     return JsonResponse(
         {
@@ -19,15 +19,8 @@ def api_root(_request):
             "admin": "/admin/",
             "endpoints": {
                 "auth_token": "/api/auth/token/",
-                "google_login": "/api/accounts/google/",
-                "register": "/api/accounts/register/",
-                "me": "/api/accounts/me/",
+                "claim_assistance": "/api/insurance/claim-assistance/",
                 "leads": "/api/insurance/leads/",
-                "policies": "/api/insurance/policies/",
-                "claims": "/api/insurance/claims/",
-                "blogs": "/api/content/blogs/",
-                "faqs": "/api/content/faqs/",
-                "testimonials": "/api/content/testimonials/",
             },
         }
     )
@@ -43,3 +36,6 @@ urlpatterns = [
     path("api/services/", include("services_app.urls")),
     path("api/content/", include("content.urls")),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

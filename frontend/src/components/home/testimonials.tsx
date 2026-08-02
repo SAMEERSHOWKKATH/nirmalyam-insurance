@@ -3,18 +3,16 @@
 import { BadgeCheck, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { FadeIn } from "@/components/ui/motion";
+import { useLanguage } from "@/components/language";
 
 export function TestimonialsSection() {
+  const { t } = useLanguage();
   return (
     <section className="section-pad bg-background">
       <div className="container-narrow">
         <FadeIn className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-secondary">
-            Testimonials
-          </p>
-          <h2 className="font-display mt-2 text-3xl font-bold text-primary dark:text-white md:text-4xl">
-            Trusted by Families & Professionals
-          </h2>
+          <p className="section-eyebrow">{t.testimonialsEyebrow}</p>
+          <h2 className="section-title">{t.testimonialsTitle}</h2>
         </FadeIn>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">

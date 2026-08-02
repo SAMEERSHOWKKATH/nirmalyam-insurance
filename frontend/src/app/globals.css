@@ -1,29 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  /* Original Nirmalyam brand — approachable corporate */
-  --brand-primary: #0b3c6d;
-  --brand-primary-dark: #072a4d;
-  --brand-secondary: #16a34a;
-  --brand-accent: #f59e0b;
+  /* PolicyBazaar-style campaign theme for Nirmalyam */
+  --brand-primary: #1f3d7a;
+  --brand-primary-dark: #132850;
+  --brand-secondary: #00b4a6;
+  --brand-accent: #f5a623;
+  --brand-phone: #7cff6b;
+  --brand-highlight: #5ce1ff;
+  --brand-coral: #e07070;
+  --brand-violet: #6b5b95;
   --background: #ffffff;
-  --surface: #f4f7fb;
-  --foreground: #0f172a;
-  --muted: #5b6b7c;
-  --border: #e2e8f0;
-  --glass: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(11, 60, 109, 0.08);
-  --shadow-soft: 0 8px 28px rgba(11, 60, 109, 0.07);
-  --radius-friendly: 1rem;
+  --surface: #eef3fb;
+  --foreground: #14213d;
+  --muted: #5a6b85;
+  --border: #d5deed;
+  --glass: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(31, 61, 122, 0.12);
+  --shadow-soft: 0 10px 32px rgba(31, 61, 122, 0.1);
+  --radius-friendly: 9999px;
 }
 
 .dark {
-  --background: #071525;
-  --surface: #0c1f33;
+  --background: #0a1628;
+  --surface: #102038;
   --foreground: #e8eef5;
   --muted: #94a3b8;
   --border: #1e3348;
-  --glass: rgba(12, 31, 51, 0.8);
+  --glass: rgba(16, 32, 56, 0.88);
   --glass-border: rgba(255, 255, 255, 0.08);
   --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
@@ -38,6 +42,8 @@
   --color-primary-dark: var(--brand-primary-dark);
   --color-secondary: var(--brand-secondary);
   --color-accent: var(--brand-accent);
+  --color-phone: var(--brand-phone);
+  --color-highlight: var(--brand-highlight);
   --font-sans: var(--font-inter);
   --font-display: var(--font-poppins);
 }
@@ -49,7 +55,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter), var(--font-malayalam), system-ui, sans-serif;
   line-height: 1.6;
 }
 
@@ -58,12 +64,17 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-poppins), var(--font-malayalam), system-ui, sans-serif;
   line-height: 1.25;
 }
 
+html[lang="ml"] body,
+html[lang="ml"] .font-display {
+  font-family: var(--font-malayalam), var(--font-inter), system-ui, sans-serif;
+}
+
 ::selection {
-  background: color-mix(in srgb, var(--brand-secondary) 30%, white);
+  background: color-mix(in srgb, var(--brand-highlight) 40%, white);
   color: var(--brand-primary-dark);
 }
 
@@ -76,10 +87,23 @@ h4,
 
 .hero-mesh {
   background:
-    radial-gradient(ellipse 80% 60% at 18% 18%, rgba(22, 163, 74, 0.2), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 88% 12%, rgba(245, 158, 11, 0.18), transparent 50%),
-    radial-gradient(ellipse 60% 50% at 72% 82%, rgba(11, 60, 109, 0.28), transparent 55%),
-    linear-gradient(145deg, #0b3c6d 0%, #0a4a7a 48%, #0d5c4a 100%);
+    linear-gradient(
+      145deg,
+      #132850 0%,
+      #1f3d7a 42%,
+      #1a5a6e 100%
+    );
+}
+
+/* Campaign photo overlay — used on home + inner page heroes */
+.campaign-hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 39, 72, 0.58) 0%,
+      rgba(31, 61, 122, 0.74) 45%,
+      rgba(12, 32, 64, 0.88) 100%
+    );
 }
 
 .section-pad {
@@ -90,16 +114,38 @@ h4,
   @apply mx-auto w-full max-w-7xl;
 }
 
-/* Friendlier focus for keyboard users */
+/* Shared section eyebrow — campaign cyan/teal accent */
+.section-eyebrow {
+  @apply text-sm font-semibold uppercase tracking-[0.18em] text-secondary;
+}
+
+.section-title {
+  @apply font-display mt-2 text-3xl font-bold text-primary md:text-4xl;
+}
+
+.portal-circle {
+  @apply flex items-center justify-center rounded-full text-white shadow-[0_8px_24px_rgba(31,61,122,0.22)] transition duration-300;
+}
+
+.pill-btn {
+  @apply rounded-full px-4 py-2 text-sm font-semibold text-white shadow transition hover:brightness-110;
+}
+
 :focus-visible {
-  outline: 2px solid var(--brand-secondary);
+  outline: 2px solid var(--brand-highlight);
   outline-offset: 3px;
 }
 
-/* Comfortable form controls sitewide */
 input,
 textarea,
 select,
 button {
   font: inherit;
+}
+
+/* Form controls — campaign soft surfaces */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  border-radius: 0.75rem;
 }
