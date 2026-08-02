@@ -71,13 +71,24 @@ if not _db_url or _db_url.startswith("sqlite"):
         }
     }
 else:
+    # Neon / Render / any Postgres via DATABASE_URL
+    # Neon requires SSL. Prefer pooled URL for runtime; direct URL for migrate if needed.
+    if "sslmode=" not in _db_url:
+        _db_url = (
+            f"{_db_url}&sslmode=require"
+            if "?" in _db_url
+            else f"{_db_url}?sslmode=require"
+        )
     DATABASES = {
         "default": dj_database_url.config(
             default=_db_url,
             conn_max_age=600,
             conn_health_checks=True,
+            ssl_require=True,
         )
     }
+    # Neon + PgBouncer (pooled) compatibility
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
