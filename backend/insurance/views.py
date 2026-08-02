@@ -1,10 +1,12 @@
 from rest_framework import permissions, status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from django.db.models import Count
-from django.http import HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
+import uuid
 
 from .claim_services import (
     build_whatsapp_share_url,
@@ -247,14 +249,22 @@ class ClaimAssistanceViewSet(viewsets.ModelViewSet):
                 except Exception:  # noqa: BLE001
                     pass
 
+                raw = uploaded.read()
+                try:
+                    uploaded.seek(0)
+                except Exception:  # noqa: BLE001
+                    pass
+
                 ClaimAssistanceDocument.objects.create(
                     claim=claim,
                     doc_type=doc_type,
                     original_name=uploaded.name,
                     file=uploaded,
+                    file_data=raw or None,
                     cloud_url=cloud_url,
+                    access_token=uuid.uuid4().hex,
                     mime_type=getattr(uploaded, "content_type", "") or "",
-                    size_bytes=uploaded.size or 0,
+                    size_bytes=uploaded.size or len(raw) or 0,
                 )
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{uploaded.name}: {exc}")
@@ -441,4 +451,30 @@ class ClaimAssistanceViewSet(viewsets.ModelViewSet):
         resp["Content-Disposition"] = 'attachment; filename="claim-assistance.xlsx"'
         wb.save(resp)
         return resp
+
+
+@api_view(["GET", "HEAD"])
+@permission_classes([permissions.AllowAny])
+def claim_document_download(request, token: str):
+    """Public secure download for WhatsApp / admin preview links."""
+    doc = get_object_or_404(ClaimAssistanceDocument, access_token=token)
+    filename = doc.original_name or "document"
+    content_type = doc.mime_type or "application/octet-stream"
+
+    if doc.cloud_url:
+        return redirect(doc.cloud_url)
+
+    if doc.file_data:
+        response = HttpResponse(bytes(doc.file_data), content_type=content_type)
+        response["Content-Disposition"] = f'inline; filename="{filename}"'
+        response["Content-Length"] = str(len(doc.file_data))
+        return response
+
+    if doc.file:
+        try:
+            return FileResponse(doc.file.open("rb"), as_attachment=False, filename=filename, content_type=content_type)
+        except Exception as exc:  # noqa: BLE001
+            raise Http404("File missing from storage") from exc
+
+    raise Http404("Document file not available")
 

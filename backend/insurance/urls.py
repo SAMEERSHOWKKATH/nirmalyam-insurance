@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
@@ -9,6 +10,7 @@ from .views import (
     PaymentViewSet,
     PolicyViewSet,
     SupportTicketViewSet,
+    claim_document_download,
 )
 
 router = DefaultRouter()
@@ -21,4 +23,7 @@ router.register("documents", DocumentViewSet, basename="documents")
 router.register("tickets", SupportTicketViewSet, basename="tickets")
 router.register("appointments", AppointmentViewSet, basename="appointments")
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("claim-documents/<str:token>/", claim_document_download, name="claim-document-download"),
+    *router.urls,
+]

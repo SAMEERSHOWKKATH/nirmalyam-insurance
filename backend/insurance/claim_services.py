@@ -127,6 +127,15 @@ def admin_whatsapp_digits() -> str:
 def document_public_url(doc, request=None) -> str:
     if getattr(doc, "cloud_url", ""):
         return doc.cloud_url
+    token = getattr(doc, "access_token", "") or ""
+    if token and request is not None:
+        return request.build_absolute_uri(f"/api/insurance/claim-documents/{token}/")
+    if token:
+        frontend = getattr(settings, "FRONTEND_URL", "").rstrip("/")
+        # Prefer API host from FRONTEND is wrong; use absolute media via settings
+        api_base = os.getenv("PUBLIC_API_BASE", "").rstrip("/")
+        if api_base:
+            return f"{api_base}/api/insurance/claim-documents/{token}/"
     file_field = getattr(doc, "file", None)
     if file_field:
         try:

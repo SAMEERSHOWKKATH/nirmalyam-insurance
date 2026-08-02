@@ -81,9 +81,13 @@ class ClaimAssistanceDocumentSerializer(serializers.ModelSerializer):
         )
 
     def get_download_url(self, obj):
+        request = self.context.get("request")
         if obj.cloud_url:
             return obj.cloud_url
-        request = self.context.get("request")
+        if obj.access_token and request:
+            return request.build_absolute_uri(
+                f"/api/insurance/claim-documents/{obj.access_token}/"
+            )
         if obj.file and request:
             return request.build_absolute_uri(obj.file.url)
         if obj.file:

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+import uuid
 
 
 class Policy(models.Model):
@@ -159,10 +160,18 @@ class ClaimAssistanceDocument(models.Model):
     doc_type = models.CharField(max_length=40, choices=DocType.choices, default=DocType.OTHER)
     original_name = models.CharField(max_length=255)
     file = models.FileField(upload_to="claim_assistance/%Y/%m/", blank=True)
+    # Persist bytes in Postgres so files survive Render's ephemeral disk
+    file_data = models.BinaryField(blank=True, null=True, editable=False)
     cloud_url = models.URLField(max_length=500, blank=True)
+    access_token = models.CharField(max_length=64, unique=True, db_index=True, blank=True)
     mime_type = models.CharField(max_length=100, blank=True)
     size_bytes = models.PositiveIntegerField(default=0)
     uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        if not self.access_token:
+            self.access_token = uuid.uuid4().hex
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.claim.claim_id} · {self.original_name}"

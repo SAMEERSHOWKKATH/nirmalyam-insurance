@@ -37,5 +37,5 @@ urlpatterns = [
     path("api/content/", include("content.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Serve uploaded media in production too (Render disk is ephemeral; DB file_data is preferred)
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
