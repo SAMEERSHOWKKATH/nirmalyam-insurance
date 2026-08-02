@@ -34,12 +34,14 @@ export function Header() {
   if (campaignTop) {
     return (
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-5">
-          <div className="pointer-events-auto">
+        <div className="relative flex h-14 items-center px-3 sm:px-5">
+          {/* Language — always top-left on mobile hero */}
+          <div className="pointer-events-auto absolute left-3 top-1/2 -translate-y-1/2 sm:left-5">
             <LanguageToggle />
           </div>
+          {/* Menu — always top-right */}
           <button
-            className="pointer-events-auto rounded-full bg-black/25 p-2.5 text-white backdrop-blur-sm lg:hidden"
+            className="pointer-events-auto absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/35 p-2.5 text-white backdrop-blur-sm lg:hidden sm:right-5"
             aria-label={t.menu}
             onClick={() => setOpen(true)}
           >

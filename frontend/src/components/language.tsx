@@ -391,7 +391,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
   const { lang, setLang, t } = useLanguage();
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-white/25 bg-black/20 p-0.5 text-xs font-semibold backdrop-blur-sm ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-full border border-white/30 bg-black/35 p-0.5 text-xs font-semibold backdrop-blur-sm ${className}`}
       role="group"
       aria-label="Language"
     >
@@ -399,7 +399,9 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setLang("en")}
         className={`rounded-full px-2.5 py-1 transition ${
-          lang === "en" ? "bg-white text-primary" : "text-white/80 hover:text-white"
+          lang === "en"
+            ? "bg-white/15 text-white ring-1 ring-white/50"
+            : "text-white/65 hover:text-white"
         }`}
         aria-pressed={lang === "en"}
       >
@@ -409,7 +411,9 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setLang("ml")}
         className={`rounded-full px-2.5 py-1 transition ${
-          lang === "ml" ? "bg-white text-primary" : "text-white/80 hover:text-white"
+          lang === "ml"
+            ? "bg-white/15 text-white ring-1 ring-white/50"
+            : "text-white/65 hover:text-white"
         }`}
         aria-pressed={lang === "ml"}
       >
